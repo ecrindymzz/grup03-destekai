@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DestekAI – Akıllı Müşteri Destek Asistanı</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="kapsayici">
+    <header class="baslik">
+      <div class="logo-alani">
+        <span class="logo-ikon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a7 7 0 0 1 7 7v4a3 3 0 0 1-3 3h-1v3l-4-3H8a3 3 0 0 1-3-3V9a7 7 0 0 1 7-7z"/>
+            <circle cx="9.5" cy="10.5" r="1" fill="currentColor"/>
+            <circle cx="14.5" cy="10.5" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <h1>DestekAI</h1>
+      </div>
+      <p class="alt-baslik">Yerel yapay zekâ ile talep sınıflandırma ve yanıt taslağı</p>
+      <div id="durum" class="durum bekliyor">
+        <span class="nokta"></span>
+        <span id="durumMetni">Bağlantı kontrol ediliyor...</span>
+      </div>
+    </header>
+
+    <section class="kart">
+      <div class="kart-ust">
+        <label for="talepMetni">Müşteri Talebi</label>
+        <span id="sayac" class="sayac">0 / 1500</span>
+      </div>
+
+      <div class="hizli-ornekler" aria-label="Hızlı örnek talepler">
+        <button type="button" class="cip" data-ornek="Kredi kartımdan bu ay 2 kez abonelik ücreti çekildi, acilen iade istiyorum.">💳 Çift Çekim</button>
+        <button type="button" class="cip" data-ornek="Uygulamaya girdiğimde sürekli 500 sunucu hatası alıyorum, tüm ekibimiz çalışamıyor.">⚠️ 500 Hatası</button>
+        <button type="button" class="cip" data-ornek="Hesabıma giriş yaparken iki aşamalı doğrulama SMS kodu gelmiyor, şifremi sıfırlayamıyorum.">🔐 Giriş Sorunu</button>
+      </div>
+
+      <textarea
+        id="talepMetni"
+        rows="4"
+        maxlength="1500"
+        placeholder="Müşteriden gelen mesajı buraya yapıştırın veya yukarıdaki örneklerden birini seçin..."
+      ></textarea>
+
+      <div class="buton-satiri">
+        <button id="temizleBtn" type="button" class="ikincil-btn">Temizle</button>
+        <button id="gonderBtn" type="button" class="ana-btn">
+          <span class="btn-metin">Talebi Analiz Et</span>
+          <span class="yukleyici gizli" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="hataKutusu" class="hata gizli" role="alert"></section>
+
+    <section id="sonucKutusu" class="kart sonuc-kart gizli">
+      <div class="kart-ust">
+        <h2>Analiz Sonucu</h2>
+        <span id="sonucOlcumRozet" class="olcum-rozet"></span>
+      </div>
+
+      <div class="etiketler">
+        <div class="etiket-kutu kat-kutu">
+          <span class="etiket-ad">Kategori</span>
+          <strong id="sonucKategori">-</strong>
+        </div>
+        <div class="etiket-kutu aci-kutu">
+          <span class="etiket-ad">Aciliyet</span>
+          <strong id="sonucAciliyet" class="aciliyet">-</strong>
+        </div>
+      </div>
+
+      <div class="yanit-alani">
+        <div class="yanit-ust">
+          <span class="etiket-ad">Önerilen Yanıt Taslağı</span>
+          <button id="kopyalaBtn" type="button" class="kopyala-btn">Kopyala</button>
+        </div>
+        <p id="sonucYanit"></p>
+      </div>
+      <div id="sonucOlcum" class="olcum"></div>
+    </section>
+
+    <footer class="alt-yazi">
+      MBBO205 · Grup 03 · %100 Yerel Çalışır
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
